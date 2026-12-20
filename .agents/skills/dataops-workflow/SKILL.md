@@ -23,6 +23,10 @@ description: 用户用业务语言提出数据需求、改表、建模、发布�
 | 故障/延迟/数据不对 | 排障旁路；read_logs → pipeline-debug → incident 交付物；先止血、再根因 |
 | 处理 US / 我的 US | 加载 `dataops-us-intake`，读 USPicker → ensure workitem → 需求 |
 
+## 团队 Provider
+
+若 `dataops_requirement_sources` 可用，先看已挂载的团队需求源；需要业务术语/指标口径/schema 时先看 `dataops_team_context_sources` 并加载 `dataops-team-context` 技能。没有 Provider 时再走原有 `dataops_shared_read_us` 流程。
+
 ## 工作项
 
 跨多轮、会产生交付物的任务，先建/恢复 `workitems/<YYYY-MM-DD>-<slug>/`。模板见 `workitems/_template/`：

@@ -12,6 +12,8 @@ const checks = [
   ['client smoke', 'packages/dataops-client/scripts/smoke-apply.mjs'],
   ['tools check', 'packages/dataops-tools/scripts/check.mjs'],
   ['tools smoke', 'packages/dataops-tools/scripts/smoke-apply.mjs'],
+  ['team provider verify', 'packages/dataops-team-providers/scripts/verify.mjs'],
+  ['team provider smoke', 'packages/dataops-team-providers/scripts/smoke-apply.mjs'],
   ['stage contract', 'scripts/check-stage-contract.mjs'],
   ['harness skills', 'scripts/install-harness-skills.mjs', '--check'],
   ['preset check', 'scripts/check-dataops-preset.mjs'],

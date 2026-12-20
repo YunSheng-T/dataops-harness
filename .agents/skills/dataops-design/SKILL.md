@@ -3,6 +3,8 @@ name: dataops-design
 description: Stage 2 设计阶段使用；把需求落成 target/grain/PK/source/metrics/impact，并展示 DataMap 寻源和设计证据链。
 ---
 
+> 涉及团队术语、指标口径或 schema 注释时，先用 `dataops_team_context_search/get`（已挂载 Team Provider 时）；多个口径并列给用户确认。见 `dataops-team-context`。
+
 # Design owner（BA）
 
 ## 输入

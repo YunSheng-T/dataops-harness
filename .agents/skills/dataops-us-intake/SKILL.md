@@ -5,6 +5,8 @@ description: 用户说处理 US、我的 US、选一个任务时使用；拉取 
 
 # US 接单
 
+> 已挂载 Team Provider 时先看 `dataops_requirement_sources`：团队需求走 `dataops_requirement_list/get`，用返回的 `provider + id` 作为 source 身份（`source.system = provider`）去 `ensure_workitem`；没有这些工具或没有来源时走下面的 eDevOps 流程。字段与状态口径见 `dataops-team-context` 技能。
+
 ## 触发
 
 - “处理 US-3821”

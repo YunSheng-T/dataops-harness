@@ -1,0 +1,17 @@
+# Sample Team Provider wiring. Add to a DSH profile patch after both packages are resolvable.
+# Everything here is opt-in: the default DataOps profile does not mount the sample.
+- insert:
+    - id: dataops-team-providers
+      name: '@dataops/dsh-dataops-team-providers'
+      config:
+        providerTimeoutMs: 4000
+        maxResultsPerProvider: 5
+        maxResultsTotal: 30
+        maxResponseBytes: 262144
+        # 标准 HTTP Provider（可选）：
+        # httpProviders:
+        #   - baseUrl: http://127.0.0.1:4310
+        #     tokenRef: RETAIL_CONTEXT_TOKEN
+        #     id: retail-http
+    - id: dataops-team-provider-sample
+      name: '@dataops/dsh-dataops-team-provider-sample'

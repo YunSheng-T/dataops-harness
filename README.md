@@ -96,6 +96,8 @@ node scripts/check-runtime-version.mjs
 | `packages/dataops-client` | 用户面插件：15 类 toolview（事实/CICD/USPicker/阶段卡/StageResultCard 等）、标题阶段 chip、阶段简报、右栏资产/血缘/证据、会话内 LineageGraph |
 | `packages/dataops-brand` | 品牌插件：∞ 标记 + `DataOps` 字标（侧栏 + 空会话 Hero） |
 | `packages/dataops-tools` | Host 工具：22 个活动工具（30 个已实现注册）；事实/CICD/工作项/日志/presenter/US/DataMap/ensure/stage/ltsgen；provider 支持 `mock` / `cli` / `http` |
+| `packages/dataops-team-providers` | Team Provider v1 Host 插件：`dataopsTeamProviders` 注册表 + 6 个固定上下文/需求源工具 + HTTP adapter |
+| `packages/dataops-team-provider-sample` | 样例 Team Provider：retail / growth 两家上下文 + 需求源 + 标准 HTTP server（fixture） |
 | `packages/dataops-preset` | Agent preset `dataops-dev` 的 patch 源片段：DataOps Lead persona、workflow/workitem 技能、文件/提问/待办工具、发布审批约束 |
 | `packages/dataops-bundle` | 发布 bundle：组合 tools/brand/client/preset，声明 `dsh.bundle` 与 `engines.dsh`；用户唯一安装入口 |
 | `packages/dataops-install` | 安装 / 诊断 / 卸载 CLI：preflight、seed web 模板、官方 `dsh plugin add`、receipt、skills、离线 overrides |
@@ -129,6 +131,8 @@ DataOps Dev P3 结构化源码与 Diagnostics（已验收）：[设计](docs/des
 DataOps Dev P4 Artifact 动作与 Slots（已验收）：[设计](docs/design/dataops-dev-artifact-actions-slots.md) · [ADR 0017](docs/decisions/0017-dataops-dev-artifact-actions-slots.md) · [全量蓝图](prototype/dataops-dev-artifact-actions-slots-blueprint.html) · [P3 → P4 增量](prototype/dataops-dev-artifact-actions-slots-blueprint-delta.html) · [验证报告](docs/dataops-dev/verification/P4验证报告.md)。
 
 DataOps Dev P5 已保存作业 DryRun（DR-01～07 安全发起、异步结果、恢复与完整安全矩阵已通过；DR-08 真实平台验收阻塞，完整 P5 未验收）：[设计](docs/design/dataops-dev-dryrun.md) · [ADR 0018](docs/decisions/0018-dataops-dev-dryrun.md) · [全量蓝图](prototype/dataops-dev-dryrun-blueprint.html) · [P4 → P5 增量](prototype/dataops-dev-dryrun-blueprint-delta.html) · [交互原型](prototype/dataops-dev-dryrun-prototype.html) · [验证报告](docs/dataops-dev/verification/P5验证报告.md)。
+
+团队上下文与需求源 Provider 插件协议（Team Provider v1，已实现样例）：[设计](docs/design/team-provider-protocol.md) · [ADR 0020](docs/decisions/0020-team-provider-protocol.md) · [内网改接清单](docs/ops/team-provider-intranet.md) · [Host 包](packages/dataops-team-providers/README.md) · [样例 Provider](packages/dataops-team-provider-sample/README.md) · [全量蓝图](prototype/team-provider-blueprint.html) · [增量蓝图](prototype/team-provider-blueprint-delta.html) · [全量验证报告](prototype/shots/team-provider-blueprint-report.json) · [增量验证报告](prototype/shots/team-provider-blueprint-delta-report.json) · [自验证报告](docs/verification/team-provider-selftest.md)。
 
 验收清单：[P1 + P2 验收](docs/verification/p1-p2-acceptance.md)。
 

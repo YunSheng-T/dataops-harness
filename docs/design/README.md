@@ -56,6 +56,12 @@
   - [ADR 0015](../decisions/0015-dataops-dev-agent-collaboration.md)
   - [P2 全量蓝图](../../prototype/dataops-dev-agent-collaboration-blueprint.html)
   - [P1 → P2 增量蓝图](../../prototype/dataops-dev-agent-collaboration-blueprint-delta.html)
+- [团队上下文与需求源 Provider 插件协议](team-provider-protocol.md)（已实现样例；Team Provider v1）
+  - [ADR 0020](../decisions/0020-team-provider-protocol.md)
+  - [全量蓝图](../../prototype/team-provider-blueprint.html)
+  - [增量蓝图](../../prototype/team-provider-blueprint-delta.html)
+  - [全量蓝图验证报告](../../prototype/shots/team-provider-blueprint-report.json)
+  - [增量蓝图验证报告](../../prototype/shots/team-provider-blueprint-delta-report.json)
 
 ### 架构
 

@@ -1,0 +1,40 @@
+{
+  "name": "@dataops/dsh-dataops-team-provider-sample",
+  "version": "0.1.0",
+  "description": "Sample Team Provider plugin and HTTP server for the Team Provider v1 protocol (retail + growth, fixture data only)",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YunSheng-T/dataops-harness.git",
+    "directory": "packages/dataops-team-provider-sample"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "private": true,
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./data": "./src/data.js",
+    "./http-server": "./src/http-server.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "examples",
+    "scripts",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0",
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.5"
+  },
+  "scripts": {
+    "check": "node --check src/data.js && node --check src/index.js && node --check src/http-server.js && node scripts/smoke-apply.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

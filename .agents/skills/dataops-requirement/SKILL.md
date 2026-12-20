@@ -8,7 +8,7 @@ description: Stage 1 需求阶段使用；把 US 转成可签收的需求交付�
 ## 输入
 
 - workitem（`dataops_shared_read_workitem`）
-- US 详情（`dataops_shared_read_us`）
+- US 详情（`dataops_shared_read_us`）；已挂载团队 Provider 时用 `dataops_requirement_get` 的规范化详情
 - requirement 模板（`dataops-deliverable-templates`）
 
 ## 产出

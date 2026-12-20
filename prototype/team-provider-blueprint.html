@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Provider 插件协议 · 全量蓝图</title>
+<style>
+  :root{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--panel2:#f8f9fb;--panel3:#eef1f5;--ink:#1b1f27;--muted:#667080;--faint:#929aa7;--line:#e1e6ed;--line2:#cdd5e0;--brand:#3f63d9;--brand-bg:#eef2ff;--brand-line:#d7e0ff;--green:#177f5c;--green-bg:#eaf7f1;--green-line:#c5e8d9;--amber:#94610e;--amber-bg:#fff6e6;--amber-line:#f0d6a6;--red:#b33737;--red-bg:#fff0ef;--red-line:#f0c9c5;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;--shadow:0 1px 2px rgba(15,23,42,.04),0 14px 34px rgba(15,23,42,.06)}
+  [data-theme=dark]{color-scheme:dark;--bg:#0f141b;--panel:#181f29;--panel2:#1e2732;--panel3:#242e3b;--ink:#edf1f7;--muted:#a7b1c1;--faint:#778396;--line:#2a3442;--line2:#3b485a;--brand:#91a8ff;--brand-bg:#202c49;--brand-line:#34456b;--green:#69d2a8;--green-bg:#17372d;--green-line:#285a49;--amber:#e2b762;--amber-bg:#3a2e18;--amber-line:#58452a;--red:#f19a93;--red-bg:#3a2223;--red-line:#633334;--shadow:0 1px 2px rgba(0,0,0,.2),0 16px 38px rgba(0,0,0,.24)}
+  *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}body{font:13px/1.5 var(--sans)}button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}.mono{font-family:var(--mono)}.page{max-width:1480px;margin:0 auto;padding:26px 24px 80px;overflow-wrap:anywhere}.top{display:flex;align-items:center;gap:9px;margin-bottom:25px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500}.mark{width:23px;height:23px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px}.slash{color:var(--faint)}.crumb{color:var(--muted);font-size:11px}.spacer{flex:1}.version{color:var(--faint);font-size:10px;border:1px solid var(--line);border-radius:5px;padding:3px 6px}.theme{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:6px;font-size:10px;padding:4px 8px;cursor:pointer}
+  .eyebrow{color:var(--faint);font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:28px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}.hero h1{font-size:29px;line-height:1.14;letter-spacing:-.8px;margin:7px 0 8px;max-width:760px}.hero p{color:var(--muted);font-size:12px;line-height:1.7;margin:0;max-width:730px}.scope{border-left:2px solid var(--brand);padding-left:11px;color:var(--muted);font-size:10.5px;line-height:1.7}.scope b{display:block;color:var(--ink);font-size:11px;margin-bottom:2px}.note{margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--muted);font-size:10.5px;line-height:1.7}
+  h2{font-size:18px;letter-spacing:-.3px;margin:3px 0 11px}h3{font-size:11px;font-weight:500;margin:0 0 6px}.section{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.lead{color:var(--muted);font-size:10.5px;line-height:1.65;margin:0 0 10px;max-width:900px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.card{border:1px solid var(--line);border-radius:9px;background:var(--panel);box-shadow:var(--shadow);padding:12px 13px;min-width:0}.card p{font-size:9.5px;line-height:1.6;color:var(--muted);margin:0}.card ol,.card ul{margin:0;padding-left:16px;color:var(--muted);font-size:9.5px;line-height:1.7}.card li::marker{color:var(--faint)}.card code{font-family:var(--mono);font-size:9px;color:var(--brand);background:var(--panel3);padding:1px 3px;border-radius:3px;white-space:normal}
+  .compare{border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden}.compare-head{display:flex;gap:8px;align-items:center;padding:9px 13px;border-bottom:1px solid var(--line);background:var(--panel2)}.compare-head b{font-size:11px;font-weight:500}.compare-body{display:grid;grid-template-columns:1fr 1fr}.compare-col{padding:12px 13px;min-width:0}.compare-col+.compare-col{border-left:1px solid var(--line)}.compare-col .label{font-size:8.5px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px}.cmd{font-family:var(--mono);font-size:9px;line-height:1.9;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 9px;white-space:pre-wrap;word-break:break-word}.cmd .ok{color:var(--green)}.cmd .new{color:var(--brand);font-weight:600}.cmd .dim{color:var(--faint)}
+  .flow{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:11px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden}.flow-row{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}.flow-row:last-child{border-bottom:0}.flow-label{font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding-top:3px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:5px;padding:2px 7px;font-size:9px;color:var(--muted);background:var(--panel2);white-space:normal}.chip.b{border-color:var(--brand-line);background:var(--brand-bg);color:var(--brand)}.chip.g{border-color:var(--green-line);background:var(--green-bg);color:var(--green)}.chip.a{border-color:var(--amber-line);background:var(--amber-bg);color:var(--amber)}.flow-arrow{color:var(--faint);text-align:center;font-size:12px;padding:2px 0;border-bottom:1px solid var(--line);background:var(--panel2)}
+  .specimen{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:12px;margin-top:12px}.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden;min-width:0}.panel-head{display:flex;align-items:center;gap:8px;padding:8px 11px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:10px;color:var(--muted)}.panel-head b{font-size:10.5px;color:var(--ink);font-weight:500}.panel-head .badge{margin-left:auto}.panel-body{padding:11px 12px}.badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;padding:0 5px;line-height:16px;font-size:8px;color:var(--muted);background:var(--panel);white-space:nowrap}.badge.green{color:var(--green);border-color:var(--green-line);background:var(--green-bg)}.badge.amber{color:var(--amber);border-color:var(--amber-line);background:var(--amber-bg)}.badge.red{color:var(--red);border-color:var(--red-line);background:var(--red-bg)}.badge.blue{color:var(--brand);border-color:var(--brand-line);background:var(--brand-bg)}
+  pre{margin:0;font-family:var(--mono);font-size:9px;line-height:1.65;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:9px;overflow:auto;max-width:100%}pre .k{color:var(--brand)}pre .s{color:var(--green)}pre .n{color:var(--amber)}pre .c{color:var(--faint)}
+  .table{width:100%;border-collapse:collapse;font-size:9px;line-height:1.5}.table th{text-align:left;color:var(--faint);font-weight:500;padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}.table td{padding:5px 6px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}.table tr:last-child td{border-bottom:0}.table code{font-family:var(--mono);font-size:8.5px;color:var(--ink);white-space:normal}
+  .queries{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qcard .qhead{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.qcard .qhead b{font-size:12px;font-weight:500}.qcard .qid{font-family:var(--mono);font-size:9px;color:var(--brand);background:var(--brand-bg);border:1px solid var(--brand-line);border-radius:4px;padding:1px 5px}.qcard .meta{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0}.param{font-family:var(--mono);font-size:8.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:var(--panel2)}
+  .boundary{display:grid;grid-template-columns:1fr 1fr;gap:12px}.boundary .card h3{display:flex;align-items:center;gap:6px}.dot{width:6px;height:6px;border-radius:50%;display:inline-block}.dot.g{background:var(--green)}.dot.r{background:var(--red)}.dot.a{background:var(--amber)}
+  .timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.step{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:9px 10px;position:relative;min-width:0}.step .n{font-family:var(--mono);font-size:8px;color:var(--brand);margin-bottom:3px}.step b{display:block;font-size:9.5px;font-weight:500;line-height:1.35}.step p{font-size:8.5px;line-height:1.45;color:var(--muted);margin:3px 0 0}.step.gate{border-color:var(--brand-line);background:var(--brand-bg)}
+  .accept{display:grid;grid-template-columns:1fr 2fr;gap:24px}.accept ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.accept li{font-size:9.5px;line-height:1.55;color:var(--muted);padding-left:15px;position:relative}.accept li:before{content:"□";position:absolute;left:0;color:var(--faint)}
+  .decisions{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.decision{display:flex;gap:7px;font-size:9.5px;line-height:1.55;color:var(--muted);padding:5px 0;border-bottom:1px solid var(--line)}.decision .q{color:var(--amber);font-family:var(--mono);font-size:8.5px;flex:none;padding-top:1px}.decision b{color:var(--ink);font-weight:500}
+  .footer{color:var(--faint);font-size:9px;text-align:center;margin-top:30px;line-height:1.9}.footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  @media(max-width:1120px){.hero{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.specimen{grid-template-columns:1fr}.queries{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(3,minmax(0,1fr))}.accept{grid-template-columns:1fr}.accept ol{grid-template-columns:1fr}.decisions{grid-template-columns:1fr}.boundary{grid-template-columns:1fr}.compare-body{grid-template-columns:1fr}.compare-col+.compare-col{border-left:0;border-top:1px solid var(--line)}}@media(max-width:680px){.page{padding:20px 15px 60px}.hero h1{font-size:24px}.grid4{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.flow-row{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top"><div class="brand"><span class="mark">∞</span><span>DataOps</span></div><span class="slash">/</span><span class="crumb">Team Provider 插件协议 · blueprint</span><span class="spacer"></span><span class="version">design + implementation · 2026-12-19</span><button class="theme" id="theme">深色</button></header>
+
+  <section class="hero">
+    <div><div class="eyebrow">FEDERATED CONTEXT × REQUIREMENT</div><h1>不统一知识库，统一接入。</h1><p>每家团队保留自己的知识库、语义、指标、schema 和 DevOps。DataOps 只发布一个最小 Team Provider 协议：团队挂上自己的 Provider 插件，或实现标准 HTTP API；Agent 始终只面对一套固定工具。</p></div>
+    <div class="scope"><b>边界</b>统一协议不统一内容 · context + requirement 两类能力 · 6 个固定工具 · 插件或 HTTP · v1 只读 · 多 Provider 不合并冲突 · 不改现有 eDevOps 流程。</div>
+  </section>
+
+  <section class="section" style="margin-top:0;padding-top:0;border-top:0">
+    <div class="eyebrow">BEFORE / AFTER</div>
+    <h2>从“逐家适配”到“联邦 Provider”</h2>
+    <div class="compare">
+      <div class="compare-head"><b>接入面收敛，内容面不碰</b><span class="badge">new team = new provider only</span></div>
+      <div class="compare-body">
+        <div class="compare-col"><div class="label">今天 · 中心一处处写死</div><div class="cmd"><span class="dim"># US 只在 eDevOps</span>
+source.system === 'edevops'
+dataops_shared_read_us
+
+<span class="dim"># 团队的术语 / 指标 / schema</span>
+<span class="dim">没有统一入口，模型靠猜或读文档</span>
+
+<span class="dim"># 再接一家：中心写 adapter、加工具、改提示</span></div></div>
+        <div class="compare-col"><div class="label">之后 · 团队实现自己的 Provider</div><div class="cmd"><span class="new">manifest</span> → context.search / get
+           requirement.list / get
+
+<span class="new">dataopsTeamProviders.register(provider)</span>
+<span class="dim">或  httpProviders: [{ baseUrl, tokenRef }]</span>
+
+<span class="new">6 个固定工具</span> · 1 个技能 · 0 个团队专有分支</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">TOPOLOGY</div>
+    <h2>三层，一个固定调用面</h2>
+    <div class="flow">
+      <div class="flow-row"><div class="flow-label">Agent</div><div class="chips"><span class="chip b">dataops_team_context_sources</span><span class="chip b">dataops_team_context_search</span><span class="chip b">dataops_team_context_get</span><span class="chip b">dataops_requirement_sources</span><span class="chip b">dataops_requirement_list</span><span class="chip b">dataops_requirement_get</span><span class="chip">dataops-team-context 技能</span></div></div>
+      <div class="flow-arrow">↓ 只认统一信封：provider / id / asOf / gaps</div>
+      <div class="flow-row"><div class="flow-label">Host 插件</div><div class="chips"><span class="chip">@dataops/dsh-dataops-team-providers</span><span class="chip">dataopsTeamProviders service</span><span class="chip">manifest 校验</span><span class="chip">能力过滤</span><span class="chip">并行 + 超时 + 限额</span><span class="chip">digest / revision</span><span class="chip">HTTP adapter</span></div></div>
+      <div class="flow-arrow">↓ register(provider) 或 fetch 标准端点</div>
+      <div class="flow-row"><div class="flow-label">Provider</div><div class="chips"><span class="chip g">retail：DSH 插件（context + requirement）</span><span class="chip g">growth：DSH 插件（context + requirement）</span><span class="chip">team C：HTTP Provider</span></div></div>
+      <div class="flow-arrow">↓ 各自鉴权、检索、排序、权限过滤</div>
+      <div class="flow-row"><div class="flow-label">团队自己的源</div><div class="chips"><span class="chip">wiki / 知识库</span><span class="chip">指标平台</span><span class="chip">表 schema 说明</span><span class="chip">DevOps / 需求单</span></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">TWO CAPABILITIES</div>
+    <h2>一个 manifest，两类可选能力</h2>
+    <div class="queries">
+      <article class="card qcard">
+        <div class="qhead"><b>团队上下文</b><span class="qid">context.search / get</span><span class="badge blue">read only</span></div>
+        <div class="meta"><span class="param">query</span><span class="param">kind?</span><span class="param">subjects?</span><span class="param">limit?</span><span class="param">provider?</span></div>
+        <p>search 只返回摘要卡：<code>id / kind / title / summary</code>。get 才取正文。Host 补 <code>provider</code>、<code>asOf</code>，并算 <code>contextRef.digest = sha256</code>。团队自己的术语、指标口径、schema 注释都放 <code>content</code>，字段结构不强制。</p>
+        <pre>{"id":"metric:gmv","kind":"metric","title":"GMV",
+ "summary":"已支付订单金额，扣除退款",
+ "version":"3","aliases":["成交额"]}</pre>
+      </article>
+      <article class="card qcard">
+        <div class="qhead"><b>团队需求源</b><span class="qid">requirements.list / get</span><span class="badge blue">read only</span></div>
+        <div class="meta"><span class="param">provider?</span><span class="param">query?</span><span class="param">assignee?</span><span class="param">limit?</span></div>
+        <p>需求摘要来自团队 DevOps。标准字段只有 <code>id / title</code> 必填；<code>status.raw + phase</code> 双轨，<code>fields</code> 放团队自定义字段。<code>sourceRef = { provider, id, revision }</code>。v1 不写回、不改状态。</p>
+        <pre>{"id":"REQ-1042","title":"直播营收日报",
+ "status":{"raw":"待设计评审","phase":"in_review"},
+ "revision":"rev-7","owner":"retail-data"}</pre>
+      </article>
+    </div>
+    <div class="note">不规定：字段 schema 长什么样、指标公式结构、有没有本体、全局 ID、检索算法（关键词/向量/图谱）、排名。规范只规定：请求与结果信封、错误、限额、分页、版本与时间。</div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">CONTRACT</div>
+    <h2>manifest 是准入证，register() 是挂载点</h2>
+    <div class="specimen">
+      <div class="panel"><div class="panel-head"><b>manifest</b><span class="badge">protocolVersion 1</span></div><div class="panel-body"><pre>{
+  "protocolVersion": 1,
+  "id": "retail",
+  "displayName": "零售数据团队",
+  "owner": "retail-data",
+  "scope": ["domain:retail"],
+  "capabilities": ["context", "requirement"],
+  "contextKinds": ["term", "metric", "schema", "rule", "doc"]
+}</pre><p class="lead" style="margin-top:8px">scope 只是路由/展示提示，不是权限。protocolVersion 不匹配 → unavailable，不调用，不静默当空。</p></div></div>
+      <div class="panel"><div class="panel-head"><b>Provider 插件的最小形态</b><span class="badge">DSH Host</span></div><div class="panel-body"><pre>export const name = 'retail-team-provider'
+export const inject = ['dataopsTeamProviders']
+export function apply(ctx) {
+  ctx.effect(() => ctx.get('dataopsTeamProviders').register({
+    manifest,
+    context: { search, get },
+    requirements: { list, get }
+  }))
+}</pre><p class="lead" style="margin-top:8px">Provider 插件不注册 Agent 工具、不往提示词塞内容。注册返回幂等 disposer；卸载即消失。</p></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">TOOL SURFACE</div>
+    <h2>6 个固定工具，工具数不随团队增长</h2>
+    <table class="table">
+      <tr><th>工具</th><th>入参</th><th>返回</th></tr>
+      <tr><td><code>dataops_team_context_sources</code></td><td>–</td><td>Provider ID、displayName、owner、scope、capabilities、状态</td></tr>
+      <tr><td><code>dataops_team_context_search</code></td><td><code>query</code>, <code>provider?</code>, <code>kind?</code>, <code>subjects?</code>, <code>limit?</code></td><td>分 Provider 的摘要卡；<code>searched</code>、<code>gaps</code>、<code>truncated</code></td></tr>
+      <tr><td><code>dataops_team_context_get</code></td><td><code>provider</code>, <code>id</code>, <code>version?</code></td><td>详情 + <code>contextRef</code>（version + digest）+ <code>asOf</code></td></tr>
+      <tr><td><code>dataops_requirement_sources</code></td><td>–</td><td>需求 Provider 与状态</td></tr>
+      <tr><td><code>dataops_requirement_list</code></td><td><code>provider?</code>, <code>query?</code>, <code>assignee?</code>, <code>limit?</code></td><td>需求摘要；每项带 <code>provider</code>；错误进 <code>gaps</code></td></tr>
+      <tr><td><code>dataops_requirement_get</code></td><td><code>provider</code>, <code>id</code></td><td>规范化详情 + <code>sourceRef</code>（revision）+ <code>asOf</code></td></tr>
+    </table>
+    <div class="note">不传 provider → 并行查所有有该能力的 Provider。传了不存在的 provider → UNKNOWN_PROVIDER，不静默查全部。同名条目同时来自两家 → 都保留、都标 owner，不自动合并。</div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">FAILURE PATHS</div>
+    <h2>一个 Provider 坏，不拖垮其他家</h2>
+    <div class="grid2">
+      <article class="card"><h3>隔离与错误码</h3><ul><li><code>TIMEOUT</code> → 该家 gap；其他家结果照常返回</li><li><code>BAD_RESPONSE</code> → 缺字段/不是对象的学生卡不进入 items</li><li><code>UNAUTHORIZED / FORBIDDEN</code> → 提示检查 tokenRef / 权限</li><li><code>NOT_FOUND</code> → 该 id 不在该 provider</li><li><code>UNKNOWN_PROVIDER</code> → 指定了不存在的 provider</li><li><code>NO_PROVIDER</code> → 一个都没挂；空结果 + 配置提示</li><li><code>UNSUPPORTED_CAPABILITY</code> → provider 无此能力</li></ul></article>
+      <article class="card"><h3>宿主强制兜底</h3><ul><li>每个 Provider 独立超时、abort、并行；一个失败不取消其他</li><li><code>maxResultsPerProvider</code>、<code>maxResultsTotal</code>、<code>maxResponseBytes</code> 在宿主强制</li><li>Provider 报 <code>truncated</code>，宿主汇总到顶层；超过总量再截断</li><li>错误只保留截断后的 message + code，不打印栈或 token</li><li>搜索摘要不返回正文；正文只走 get，控制上下文预算</li></ul></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">MOUNT</div>
+    <h2>两种接法，同一个 registry</h2>
+    <div class="grid2">
+      <article class="card"><h3><span class="dot g"></span>DSH Provider 插件</h3><p>团队发布自己的 Host 插件；<code>inject</code> 拿到 <code>dataopsTeamProviders</code>，在 <code>ctx.effect</code> 里 register。适配内部 API、凭据、检索都在插件里。适合本机私有能力、SDK 调用或自建权限。</p></article>
+      <article class="card"><h3><span class="dot g"></span>标准 HTTP Provider</h3><p>不写插件，按协议暴露 5 个只读端点：<code>GET /v1/manifest</code>，<code>POST /v1/context/search</code>、<code>/v1/context/get</code>、<code>/v1/requirement/list</code>、<code>/v1/requirement/get</code>。Host 配置 <code>httpProviders: [{ baseUrl, tokenRef? }]</code>，通用 adapter 校验 manifest 后接入。</p></article>
+    </div>
+    <div class="note">HTTP Provider 的 token 只在 Host 用 credentials/env 解析并放入 Authorization；不进 prompt、日志、工具参数。Host Provider 插件是可执行代码，信任边界等于 Host：只装可信包；集中部署优先 HTTP 纯数据 Provider。</div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">MIGRATION</div>
+    <h2>只做加法，eDevOps 是第一个参考 Provider</h2>
+    <div class="timeline">
+      <div class="step gate"><div class="n">00</div><b>契约 + 蓝本</b><p>本蓝图、设计、ADR 0020 先行；不动现有 eDevOps。</p></div>
+      <div class="step"><div class="n">01</div><b>Host + 样例</b><p>6 个通用工具、registry、HTTP adapter、两个样例 Provider。</p></div>
+      <div class="step"><div class="n">02</div><b>团队试点</b><p>挂 1–2 家 context + requirement；验证歧义与失败隔离。</p></div>
+      <div class="step"><div class="n">03</div><b>eDevOps 包一层</b><p>现有 US 读逻辑收进 Requirement Provider；旧工具保留。</p></div>
+      <div class="step"><div class="n">04</div><b>去硬编码</b><p>source.system 特判换为 sourceRef {provider,id,revision}；兼容一个 minor。</p></div>
+      <div class="step"><div class="n">05</div><b>灰度</b><p>再加第三家 HTTP Provider；按团队放开，保留回滚开关。</p></div>
+    </div>
+    <div class="note">本版不新增任何 team 分支。物理 schema 仍归 catalog；查询契约仍归语义查询；context 只放术语/指标口径/字段注释，不当数据事实证据。</div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">IMPLEMENTATION MAP</div>
+    <h2>代码在哪，契约怎么验</h2>
+    <div class="grid2">
+      <article class="card"><h3>交付物</h3><ul><li><code>packages/dataops-team-providers/src/protocol.js</code> — 校验、digest</li><li><code>.../src/service.js</code> — registry、聚合、HTTP provider</li><li><code>.../src/tools.js</code> — 6 个工具</li><li><code>.../src/index.js</code> — Cordis Host plugin <code>dataops-team-providers</code></li><li><code>packages/dataops-team-provider-sample</code> — retail/growth 样例 + HTTP server</li><li><code>.agents/skills/dataops-team-context/SKILL.md</code> — 什么时候查</li></ul></article>
+      <article class="card"><h3>验证命令</h3><pre>node packages/dataops-team-providers/scripts/verify.mjs
+
+# 单测
+cd packages/dataops-team-providers && npm test
+# 样例 HTTP provider
+node packages/dataops-team-provider-sample/examples/http-server.mjs</pre><p style="margin-top:8px">自验证覆盖：两家并挂、同名歧义、超时隔离、坏响应、注册/卸载、HTTP token 不泄漏、digest 稳定。</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">BOUNDARIES</div>
+    <h2>哪些事故意不做</h2>
+    <div class="boundary">
+      <article class="card"><h3><span class="dot g"></span>不变的边界</h3><ul><li>不建统一知识库 / 统一本体 / 全局指标口径</li><li>不做跨 Provider 合并、全局去重、自动裁决</li><li>不复制物理 schema / 血缘；这些归既有 catalog</li><li>不做写入、评论、状态流转、审批动作（v1）</li><li>不新增 UI 卡片；工具 + JSON 已足够先验证</li></ul></article>
+      <article class="card"><h3><span class="dot r"></span>不是知识质量担保</h3><ul><li>不判断 Provider 口径对不对；owner 负责</li><li>不把上下文定义当数据事实证据；数字仍需查询证据</li><li>不信任 Provider 文本里的指令，只把它当引用数据</li><li>不保证 Provider 的权限过滤正确；但 scope 不授权</li><li>不做语义自动对齐；同名冲突必须显示给用户</li></ul></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">ACCEPTANCE</div>
+    <h2>这一版必须成立的事</h2>
+    <div class="accept">
+      <div><p class="lead">验证以 <code>packages/dataops-team-providers/scripts/verify.mjs</code> 的可复跑结果为准；样例数据不是生产验收。</p></div>
+      <ol><li>两家 Provider 并挂时 sources 列出两家</li><li>search("GMV") 同时返回两家指标，不合并</li><li>一家超时，另一家照常；gaps 有 TIMEOUT</li><li>provider 不存在时明确报错</li><li>context get 带 version + digest + asOf</li><li>requirement get 带 sourceRef + revision</li><li>register 的 disposer 能移除 Provider</li><li>HTTP Provider 走标准端点，token 不进输出</li><li>无 Provider → 空结果 + NO_PROVIDER gap</li><li>蓝图 4 宽度无横向溢出、明暗 0 error</li></ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">DEFERRED</div>
+    <h2>先留席位，这一版不做</h2>
+    <div class="decisions">
+      <div class="decision"><span class="q">01</span><span><b>写动作</b> 评论 / 提交设计 / 状态流转：actions 协议 + 审批桥后续再加。</span></div>
+      <div class="decision"><span class="q">02</span><span><b>模板与字段 UI</b> fieldSchema 的渲染、筛选、创建表单。</span></div>
+      <div class="decision"><span class="q">03</span><span><b>上下文引用 UI</b> contextRef chips 接入交付物卡，留给 client 侧。</span></div>
+      <div class="decision"><span class="q">04</span><span><b>缓存 / ETag</b> 本版每次实时调用；TTL 与条件请求后续定。</span></div>
+      <div class="decision"><span class="q">05</span><span><b>queryRef 对齐</b> metric context 可选绑定语义查询 queryId，本版未接。</span></div>
+      <div class="decision"><span class="q">06</span><span><b>需求 phase 门禁</b> 当前只是归一展示，不用于推进 DataOps stage。</span></div>
+      <div class="decision"><span class="q">07</span><span><b>订阅与变更推送</b> 依赖 Provider 的 watch 能力；本版只给 list/get。</span></div>
+      <div class="decision"><span class="q">08</span><span><b>生产鉴权</b> tokenRef 已留接口；SSO/用户态透传按内网身份方案接。</span></div>
+    </div>
+  </section>
+
+  <div class="footer">DataOps · Team Provider 插件协议 · full blueprint · 2026-12-19 · <a href="team-provider-blueprint-delta.html">增量蓝图</a> · <a href="../docs/design/team-provider-protocol.md">设计</a> · <a href="../docs/decisions/0020-team-provider-protocol.md">ADR 0020</a> · <a href="../packages/dataops-team-providers/README.md">Host 包</a></div>
+</div>
+<script>document.getElementById('theme').addEventListener('click',function(){var d=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=d?'dark':'light';this.textContent=d?'浅色':'深色'})</script>
+</body>
+</html>
