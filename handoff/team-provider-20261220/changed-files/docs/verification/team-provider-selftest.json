@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "checks": 11,
+  "names": [
+    "fixed tool surface",
+    "two providers mounted",
+    "requirement source → list → get",
+    "same-name GMV ambiguity preserved",
+    "requirement target drives context lookup",
+    "context detail + contextRef digest",
+    "digest stable across two calls",
+    "no provider → NO_PROVIDER gap",
+    "timeout isolation",
+    "HTTP provider + bearer token",
+    "plugin disposal"
+  ],
+  "details": [
+    {
+      "name": "fixed tool surface",
+      "detail": "6 tools; dataops_team_context_sources, dataops_team_context_search, dataops_team_context_get, dataops_requirement_sources, dataops_requirement_list, dataops_requirement_get"
+    },
+    {
+      "name": "two providers mounted",
+      "detail": "retail + growth"
+    },
+    {
+      "name": "requirement source → list → get",
+      "detail": "RETAIL-1042 rev-7, phase in_review"
+    },
+    {
+      "name": "same-name GMV ambiguity preserved",
+      "detail": "retail: GMV（零售口径） | growth: GMV（增长口径）"
+    },
+    {
+      "name": "requirement target drives context lookup",
+      "detail": "metric:gmv"
+    },
+    {
+      "name": "context detail + contextRef digest",
+      "detail": "sha256:51e7f1fa5935b47…"
+    },
+    {
+      "name": "digest stable across two calls"
+    },
+    {
+      "name": "no provider → NO_PROVIDER gap"
+    },
+    {
+      "name": "timeout isolation",
+      "detail": "growth results kept; retail gap TIMEOUT"
+    },
+    {
+      "name": "HTTP provider + bearer token",
+      "detail": "manifest / context search / get; token not echoed"
+    },
+    {
+      "name": "plugin disposal",
+      "detail": "providers removed with context effect"
+    }
+  ],
+  "generatedAt": "2026-12-19T12:09:56.629Z"
+}

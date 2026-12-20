@@ -1,0 +1,48 @@
+status,path,role,bytes,lines_added,lines_deleted,sha256,purpose
+M,.agents/skills/dataops-design/SKILL.md,skill,2204,2,0,57c5f3f5a66b10e2b2e9a1d79932fbd5e9fdd66f18d3ef047259221f18eb76ae,设计技能：插入 Team Context 查询提示
+M,.agents/skills/dataops-requirement/SKILL.md,skill,1670,1,1,bc3310a8b0402b94d59b03f5fceaad9ced2490d8b5c60a31b8e7c47cda348c46,需求技能：输入支持 dataops_requirement_get
+A,.agents/skills/dataops-team-context/SKILL.md,skill,3095,39,0,7394e739b30e6ab431bacf26416e2dc7d80f640fd164424f7b534a2cc4ef97ca,新增团队上下文技能：触发时机、引用、冲突/gap 口径
+M,.agents/skills/dataops-us-intake/SKILL.md,skill,1555,2,0,051b8e00b5457e554575f32e4baf07bae22942aafef86f0146fb746f1dad05bd,US 接单：有团队需求源时优先 requirement_*
+M,.agents/skills/dataops-workflow/SKILL.md,skill,6577,4,0,2af6bb1a00c046a82a35e7c26caf253cfd3dd0cd637f132743eb726797f4bac4,工作流：新增团队 Provider 入口提示
+M,README.md,index,14389,4,0,513a8fffeb5f22fb8f1e028ef2a287087b975dae7cd71330227751a850f55c6c,README 包目录表 2 行 + Team Provider 链接段（仅本次 hunk）
+A,docs/decisions/0020-team-provider-protocol.md,design,6286,65,0,a7f1342710675d7d48ce5a85f900cbf08e1a42abc9cceb5460d9141716b809b8,ADR 0020：Team Provider 决策
+M,docs/design/README.md,index,6117,6,0,16fc7b1b62ea578250f850022b55375c88cdf909ca39de0342f5061539352f0c,设计文档索引：Team Provider 链接组
+A,docs/design/team-provider-protocol.md,design,21484,355,0,66dcea159a6f241c1390745624aabe52102ebf30b4edbaaf4ab0807f9c1a051e,主设计：协议、工具面、HTTP、安全、迁移、验收
+A,docs/ops/team-provider-intranet.md,design,4937,75,0,b78e8c6a74e0c7b9513c347c9cb76f2c89270cd716d7defda8a43a8ba1bbe6d9,内网改接清单（eDevOps 迁移、配置、验收）
+A,docs/verification/team-provider-selftest.json,verification,1762,62,0,9c51c7e6fb4062d366fe7c925f46f4237b0df9b3bcd8ff651835a56c2eff1849,自验证 JSON 结果（11 checks）
+A,docs/verification/team-provider-selftest.md,verification,4422,61,0,70e296a07e4fa5698ce8d87a2f1fbb566e17ef8d988e33b87a543ae1d56221f7,"自验证报告（30 tests, 11 verify, 18 gates）"
+A,packages/dataops-team-provider-sample/README.md,sample,2808,58,0,53988e746da6729400dd5163c8e30025269bb6c8d96a293b852fee5e9f9fcc7e,样例包 README：样例数据、挂载方式、HTTP 启动
+A,packages/dataops-team-provider-sample/examples/cordis.patch.sample.yml,sample,697,17,0,2291f80af19095efc4c6a4b68582cde34c9e68843d1a0bd76810b895b77ea358,opt-in 挂载 patch 样例
+A,packages/dataops-team-provider-sample/examples/serve-http-provider.mjs,sample,937,21,0,949bafc9d63a5c986b86b1bf1a487e898137947399b71286531941660163467a,HTTP Provider 样例 CLI
+A,packages/dataops-team-provider-sample/package.json,sample,1119,40,0,8d84eb7f00f0766550b632bbfa8c606ab6688beed76c4b6d346ce7ce9bcb5af3,样例 Provider 包 manifest
+A,packages/dataops-team-provider-sample/scripts/smoke-apply.mjs,sample,1073,21,0,d0e538de9881e11c5001630575e20a49d777a2c4ee901d4c621281132c47f265,样例 Provider 插件 smoke
+A,packages/dataops-team-provider-sample/src/data.js,sample,11892,330,0,f4a97fa0f7d37229059eb9c451857771b2631c20f62771290981c2579ed8ba87,retail/growth 两家样例上下文与需求数据
+A,packages/dataops-team-provider-sample/src/http-server.js,sample,3548,91,0,7a947e4a5fbda0200d3526fc468f625de3c2c7cf0fd117ddf1a685f33c8f7f6a,标准 HTTP Provider 样例 server
+A,packages/dataops-team-provider-sample/src/index.js,sample,906,23,0,5d87ac3780f640170f3e4bcf15939f3003887cd6f01a49f11c073ad605d7a137,样例 Provider DSH Host 插件
+A,packages/dataops-team-providers/README.md,host,6841,127,0,c411d4caccd844712e4db0a87005b778789063a350f0133e7881c753b3980f11,Host 包 README：用法、配置、契约摘要、验证命令
+A,packages/dataops-team-providers/package.json,host,1295,41,0,a3b24590520fd9e7534fdf707dc0166d0caf906c1d35ddbb10cb4de01cd4de2f,Host 包 manifest
+A,packages/dataops-team-providers/scripts/cordis-composition-smoke.mjs,host,2103,49,0,ab206b88d7e250c894cac74270c3ffd8236764071806be2432f3fd6f05ffa788,真实 Cordis 组合 smoke（有 runtime 则跑，无则 SKIP）
+A,packages/dataops-team-providers/scripts/smoke-apply.mjs,host,2418,48,0,7391f37a540ccd4ea34371ac9d49b895635c5bb01b01f5e846c1b267df4ed3c4,fake Cordis 工具注册/调用 smoke
+A,packages/dataops-team-providers/scripts/verify.mjs,host,6477,121,0,98a66057dfb0eed9b500898e797f02a445011f9814b0de07617371c619844371,端到端自验证：11 项场景，输出 JSON
+A,packages/dataops-team-providers/src/http.js,host,6472,152,0,253ffc56856b69c158807565555c5fef938b2e42332402f46a356ebc93fb5516,标准 HTTP Provider adapter
+A,packages/dataops-team-providers/src/index.js,host,2019,45,0,8b3df84a4a3223a52c19405d72b2d6ff09e577de185087c545a837629f7b11c8,Cordis Host 插件入口 + dataopsTeamProviders service
+A,packages/dataops-team-providers/src/protocol.js,host,11465,248,0,a5b9b6af9a2da10e800c8ae95c363f1b6d2cabc7b28e6cc005f9cb4930f718c4,Team Provider v1 协议常量、校验、digest
+A,packages/dataops-team-providers/src/service.js,host,19531,407,0,358e7a3424e6a42ae68ccb730c40269ab93dff68f384732a7708c9026ddd1f24,注册表、并行聚合、超时/限额/错误隔离
+A,packages/dataops-team-providers/src/tools.js,host,7344,112,0,22784a83c332ce973c8eda075fa0c9523c9754894c2084b59f253368476787cf,6 个模型可见固定工具与摘要 render
+A,packages/dataops-team-providers/tests/http.test.mjs,host-test,4232,93,0,3b592bc604d362e3349a4ffec857940df013349529bf2f1495437acf98db5846,HTTP Provider 集成/token/限流测试
+A,packages/dataops-team-providers/tests/protocol.test.mjs,host-test,3708,73,0,32631856e9b7acd6c5606459b0d9e2b037587e6210b21f14ea24b753417c373b,manifest/卡片/需求校验与 digest 测试
+A,packages/dataops-team-providers/tests/service.test.mjs,host-test,7338,139,0,1e82c87c4c867c231e3c48d0c329f40cafd1625b74847c33122cf7cea47fe054,聚合/歧义/超时/限额/无 Provider 测试
+A,packages/dataops-team-providers/tests/tools-lifecycle.test.mjs,host-test,4877,102,0,ac5709bc7132a99da344c37a76eb985e8f8d62e1285065344053cb1b8a4b883f,6 工具面、样例注册与插件卸载测试
+A,prototype/shots/team-provider-blueprint-dark.png,blueprint,145793,,,4b750994ec0a83072b5c59d7b3073b7bd2219e82103123a4c573fa896ae0c534,全量蓝图截图：视口暗色
+A,prototype/shots/team-provider-blueprint-delta-dark.png,blueprint,141678,,,95ee6b91ea66c5545f6434532c50980cfe71662e238a173f4bde09e0b43c9492,增量蓝图截图：视口暗色
+A,prototype/shots/team-provider-blueprint-delta-full-dark.png,blueprint,286571,,,770972ffd03e5acbf90d96525ac5f3c34b1c11f633b9e85027711d52f694d027,增量蓝图截图：全页暗色
+A,prototype/shots/team-provider-blueprint-delta-full.png,blueprint,278749,,,be189c6c76d13b9b5dcda6f9b821c8aa543de5150936f2756ba86ace38bba03c,增量蓝图截图：全页浅色
+A,prototype/shots/team-provider-blueprint-delta-report.json,blueprint,8433,304,0,ccf6363e791c7832791c1565b8c41b6d076f1f2608abe15d3011645b786a58a6,增量蓝图检查报告（4 宽度 / 明暗 / 0 console error）
+A,prototype/shots/team-provider-blueprint-delta.png,blueprint,140925,,,b0289d03aba5e06604f3f7bc484443c4a5342c8ecc1080f59247d3fecf45b5d0,增量蓝图截图：视口浅色
+A,prototype/shots/team-provider-blueprint-full-dark.png,blueprint,717628,,,e0c3c2d99dfc32ac32fcc9b0606c38c4acf1fe0dad0e446bd73dc675adcb3cf3,全量蓝图截图：全页暗色
+A,prototype/shots/team-provider-blueprint-full.png,blueprint,700336,,,eb75203930f3c2003930a7bcd8a640e7adde42d4932ff556f6d83748c0a4bd9e,全量蓝图截图：全页浅色
+A,prototype/shots/team-provider-blueprint-report.json,blueprint,8361,304,0,0152130d2355bdc848c7ad7102f112cb2ba3f205b687db37b14a705b953c97c0,全量蓝图检查报告（4 宽度 / 明暗 / 0 console error）
+A,prototype/shots/team-provider-blueprint.png,blueprint,144363,,,e2e2e07aa7fe271292cbc4b150464f8c4772b4aaecb80d448e3f419749ca47ef,全量蓝图截图：视口浅色
+A,prototype/team-provider-blueprint-delta.html,blueprint,18611,113,0,792c3f4a007826761908b2d7cef690a2738f6da9a643ee573d6b451b53c755d5,增量蓝图 HTML
+A,prototype/team-provider-blueprint.html,blueprint,28925,224,0,2baceb3ffd4baa08801cd01ca50cbd8a50bd35a6816df1e1387df0aec3b2306f,全量蓝图 HTML
+M,scripts/verify-local.mjs,host-test,2227,2,0,d7c2da974964d7452b4c7c5b8e9947be989ca98e928620b2bb0dc1495bd35434,本地门禁新增 team provider verify/smoke 两条

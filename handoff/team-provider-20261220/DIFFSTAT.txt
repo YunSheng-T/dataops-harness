@@ -1,0 +1,48 @@
+ .agents/skills/dataops-design/SKILL.md             |   2 +
+ .agents/skills/dataops-requirement/SKILL.md        |   2 +-
+ .agents/skills/dataops-team-context/SKILL.md       |  39 ++
+ .agents/skills/dataops-us-intake/SKILL.md          |   2 +
+ .agents/skills/dataops-workflow/SKILL.md           |   4 +
+ README.md                                          |   4 +
+ docs/decisions/0020-team-provider-protocol.md      |  65 ++++
+ docs/design/README.md                              |   6 +
+ docs/design/team-provider-protocol.md              | 355 ++++++++++++++++++
+ docs/ops/team-provider-intranet.md                 |  75 ++++
+ docs/verification/team-provider-selftest.json      |  62 ++++
+ docs/verification/team-provider-selftest.md        |  61 +++
+ packages/dataops-team-provider-sample/README.md    |  58 +++
+ .../examples/cordis.patch.sample.yml               |  17 +
+ .../examples/serve-http-provider.mjs               |  21 ++
+ packages/dataops-team-provider-sample/package.json |  40 ++
+ .../scripts/smoke-apply.mjs                        |  21 ++
+ packages/dataops-team-provider-sample/src/data.js  | 330 +++++++++++++++++
+ .../src/http-server.js                             |  91 +++++
+ packages/dataops-team-provider-sample/src/index.js |  23 ++
+ packages/dataops-team-providers/README.md          | 127 +++++++
+ packages/dataops-team-providers/package.json       |  41 +++
+ .../scripts/cordis-composition-smoke.mjs           |  49 +++
+ .../dataops-team-providers/scripts/smoke-apply.mjs |  48 +++
+ packages/dataops-team-providers/scripts/verify.mjs | 121 ++++++
+ packages/dataops-team-providers/src/http.js        | 152 ++++++++
+ packages/dataops-team-providers/src/index.js       |  45 +++
+ packages/dataops-team-providers/src/protocol.js    | 248 +++++++++++++
+ packages/dataops-team-providers/src/service.js     | 407 +++++++++++++++++++++
+ packages/dataops-team-providers/src/tools.js       | 112 ++++++
+ .../dataops-team-providers/tests/http.test.mjs     |  93 +++++
+ .../dataops-team-providers/tests/protocol.test.mjs |  73 ++++
+ .../dataops-team-providers/tests/service.test.mjs  | 139 +++++++
+ .../tests/tools-lifecycle.test.mjs                 | 102 ++++++
+ prototype/shots/team-provider-blueprint-dark.png   | Bin 0 -> 145793 bytes
+ .../shots/team-provider-blueprint-delta-dark.png   | Bin 0 -> 141678 bytes
+ .../team-provider-blueprint-delta-full-dark.png    | Bin 0 -> 286571 bytes
+ .../shots/team-provider-blueprint-delta-full.png   | Bin 0 -> 278749 bytes
+ .../team-provider-blueprint-delta-report.json      | 304 +++++++++++++++
+ prototype/shots/team-provider-blueprint-delta.png  | Bin 0 -> 140925 bytes
+ .../shots/team-provider-blueprint-full-dark.png    | Bin 0 -> 717628 bytes
+ prototype/shots/team-provider-blueprint-full.png   | Bin 0 -> 700336 bytes
+ .../shots/team-provider-blueprint-report.json      | 304 +++++++++++++++
+ prototype/shots/team-provider-blueprint.png        | Bin 0 -> 144363 bytes
+ prototype/team-provider-blueprint-delta.html       | 113 ++++++
+ prototype/team-provider-blueprint.html             | 224 ++++++++++++
+ scripts/verify-local.mjs                           |   2 +
+ 47 files changed, 3981 insertions(+), 1 deletion(-)

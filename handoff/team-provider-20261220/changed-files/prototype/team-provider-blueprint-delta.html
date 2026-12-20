@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Provider 插件协议 · 增量蓝图</title>
+<style>
+  :root{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--panel2:#f8f9fb;--panel3:#eef1f5;--ink:#1b1f27;--muted:#667080;--faint:#929aa7;--line:#e1e6ed;--line2:#cdd5e0;--brand:#3f63d9;--brand-bg:#eef2ff;--brand-line:#d7e0ff;--green:#177f5c;--green-bg:#eaf7f1;--green-line:#c5e8d9;--amber:#94610e;--amber-bg:#fff6e6;--amber-line:#f0d6a6;--red:#b33737;--red-bg:#fff0ef;--red-line:#f0c9c5;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;--shadow:0 1px 2px rgba(15,23,42,.04),0 14px 34px rgba(15,23,42,.06)}
+  [data-theme=dark]{color-scheme:dark;--bg:#0f141b;--panel:#181f29;--panel2:#1e2732;--panel3:#242e3b;--ink:#edf1f7;--muted:#a7b1c1;--faint:#778396;--line:#2a3442;--line2:#3b485a;--brand:#91a8ff;--brand-bg:#202c49;--brand-line:#34456b;--green:#69d2a8;--green-bg:#17372d;--green-line:#285a49;--amber:#e2b762;--amber-bg:#3a2e18;--amber-line:#58452a;--red:#f19a93;--red-bg:#3a2223;--red-line:#633334;--shadow:0 1px 2px rgba(0,0,0,.2),0 16px 38px rgba(0,0,0,.24)}
+  *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}body{font:13px/1.5 var(--sans)}button{font:inherit;color:inherit}button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}.mono{font-family:var(--mono)}.page{max-width:1480px;margin:0 auto;padding:26px 24px 80px;overflow-wrap:anywhere}.top{display:flex;align-items:center;gap:9px;margin-bottom:25px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500}.mark{width:23px;height:23px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px}.slash{color:var(--faint)}.crumb{color:var(--muted);font-size:11px}.spacer{flex:1}.version{color:var(--faint);font-size:10px;border:1px solid var(--line);border-radius:5px;padding:3px 6px}.theme{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:6px;font-size:10px;padding:4px 8px;cursor:pointer}
+  .eyebrow{color:var(--faint);font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:28px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:22px}.hero h1{font-size:29px;line-height:1.14;letter-spacing:-.8px;margin:7px 0 8px;max-width:760px}.hero p{color:var(--muted);font-size:12px;line-height:1.7;margin:0;max-width:730px}.scope{border-left:2px solid var(--brand);padding-left:11px;color:var(--muted);font-size:10.5px;line-height:1.7}.scope b{display:block;color:var(--ink);font-size:11px;margin-bottom:2px}.note{margin:10px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--muted);font-size:10.5px;line-height:1.7}
+  h2{font-size:18px;letter-spacing:-.3px;margin:3px 0 11px}h3{font-size:11px;font-weight:500;margin:0 0 6px}.section{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.lead{color:var(--muted);font-size:10.5px;line-height:1.65;margin:0 0 10px;max-width:900px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.card{border:1px solid var(--line);border-radius:9px;background:var(--panel);box-shadow:var(--shadow);padding:12px 13px;min-width:0}.card p{font-size:9.5px;line-height:1.6;color:var(--muted);margin:0}.card ol,.card ul{margin:0;padding-left:16px;color:var(--muted);font-size:9.5px;line-height:1.7}.card li::marker{color:var(--faint)}.card code{font-family:var(--mono);font-size:9px;color:var(--brand);background:var(--panel3);padding:1px 3px;border-radius:3px;white-space:normal}
+  .compare{border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden}.compare-head{display:flex;gap:8px;align-items:center;padding:9px 13px;border-bottom:1px solid var(--line);background:var(--panel2)}.compare-head b{font-size:11px;font-weight:500}.compare-body{display:grid;grid-template-columns:1fr 1fr}.compare-col{padding:12px 13px;min-width:0}.compare-col+.compare-col{border-left:1px solid var(--line)}.compare-col .label{font-size:8.5px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px}.cmd{font-family:var(--mono);font-size:9px;line-height:1.9;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 9px;white-space:pre-wrap;word-break:break-word}.cmd .ok{color:var(--green)}.cmd .new{color:var(--brand);font-weight:600}.cmd .dim{color:var(--faint)}
+  .flow{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:11px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden}.flow-row{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start}.flow-row:last-child{border-bottom:0}.flow-label{font-size:8.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding-top:3px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:5px;padding:2px 7px;font-size:9px;color:var(--muted);background:var(--panel2);white-space:normal}.chip.b{border-color:var(--brand-line);background:var(--brand-bg);color:var(--brand)}.chip.g{border-color:var(--green-line);background:var(--green-bg);color:var(--green)}.chip.a{border-color:var(--amber-line);background:var(--amber-bg);color:var(--amber)}.flow-arrow{color:var(--faint);text-align:center;font-size:12px;padding:2px 0;border-bottom:1px solid var(--line);background:var(--panel2)}
+  .specimen{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:12px;margin-top:12px}.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden;min-width:0}.panel-head{display:flex;align-items:center;gap:8px;padding:8px 11px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:10px;color:var(--muted)}.panel-head b{font-size:10.5px;color:var(--ink);font-weight:500}.panel-head .badge{margin-left:auto}.panel-body{padding:11px 12px}.badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;padding:0 5px;line-height:16px;font-size:8px;color:var(--muted);background:var(--panel);white-space:nowrap}.badge.green{color:var(--green);border-color:var(--green-line);background:var(--green-bg)}.badge.amber{color:var(--amber);border-color:var(--amber-line);background:var(--amber-bg)}.badge.red{color:var(--red);border-color:var(--red-line);background:var(--red-bg)}.badge.blue{color:var(--brand);border-color:var(--brand-line);background:var(--brand-bg)}
+  pre{margin:0;font-family:var(--mono);font-size:9px;line-height:1.65;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:9px;overflow:auto;max-width:100%}pre .k{color:var(--brand)}pre .s{color:var(--green)}pre .n{color:var(--amber)}pre .c{color:var(--faint)}
+  .table{width:100%;border-collapse:collapse;font-size:9px;line-height:1.5}.table th{text-align:left;color:var(--faint);font-weight:500;padding:5px 6px;border-bottom:1px solid var(--line);white-space:nowrap}.table td{padding:5px 6px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}.table tr:last-child td{border-bottom:0}.table code{font-family:var(--mono);font-size:8.5px;color:var(--ink);white-space:normal}
+  .queries{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qcard .qhead{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.qcard .qhead b{font-size:12px;font-weight:500}.qcard .qid{font-family:var(--mono);font-size:9px;color:var(--brand);background:var(--brand-bg);border:1px solid var(--brand-line);border-radius:4px;padding:1px 5px}.qcard .meta{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0}.param{font-family:var(--mono);font-size:8.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:var(--panel2)}
+  .boundary{display:grid;grid-template-columns:1fr 1fr;gap:12px}.boundary .card h3{display:flex;align-items:center;gap:6px}.dot{width:6px;height:6px;border-radius:50%;display:inline-block}.dot.g{background:var(--green)}.dot.r{background:var(--red)}.dot.a{background:var(--amber)}
+  .timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.step{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:9px 10px;position:relative;min-width:0}.step .n{font-family:var(--mono);font-size:8px;color:var(--brand);margin-bottom:3px}.step b{display:block;font-size:9.5px;font-weight:500;line-height:1.35}.step p{font-size:8.5px;line-height:1.45;color:var(--muted);margin:3px 0 0}.step.gate{border-color:var(--brand-line);background:var(--brand-bg)}
+  .accept{display:grid;grid-template-columns:1fr 2fr;gap:24px}.accept ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.accept li{font-size:9.5px;line-height:1.55;color:var(--muted);padding-left:15px;position:relative}.accept li:before{content:"□";position:absolute;left:0;color:var(--faint)}
+  .decisions{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}.decision{display:flex;gap:7px;font-size:9.5px;line-height:1.55;color:var(--muted);padding:5px 0;border-bottom:1px solid var(--line)}.decision .q{color:var(--amber);font-family:var(--mono);font-size:8.5px;flex:none;padding-top:1px}.decision b{color:var(--ink);font-weight:500}
+  .footer{color:var(--faint);font-size:9px;text-align:center;margin-top:30px;line-height:1.9}.footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  @media(max-width:1120px){.hero{grid-template-columns:1fr}.grid4{grid-template-columns:1fr 1fr}.specimen{grid-template-columns:1fr}.queries{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(3,minmax(0,1fr))}.accept{grid-template-columns:1fr}.accept ol{grid-template-columns:1fr}.decisions{grid-template-columns:1fr}.boundary{grid-template-columns:1fr}.compare-body{grid-template-columns:1fr}.compare-col+.compare-col{border-left:0;border-top:1px solid var(--line)}}@media(max-width:680px){.page{padding:20px 15px 60px}.hero h1{font-size:24px}.grid4{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.flow-row{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top"><div class="brand"><span class="mark">∞</span><span>DataOps</span></div><span class="slash">/</span><span class="crumb">Team Provider 插件协议 · delta</span><span class="spacer"></span><span class="version">delta · 2026-12-19</span><button class="theme" id="theme">深色</button></header>
+
+  <section class="hero">
+    <div><div class="eyebrow">DELTA · BEFORE → AFTER</div><h1>只加协议，不加团队分支。</h1><p>这一页只显示相对上一版的变化：从“US 写死 eDevOps、团队上下文各自为政”变为“团队各自挂 Provider，Host 只有固定工具面”。没有改变的边界、迁移顺序和兼容期也在这里。</p></div>
+    <div class="scope"><b>增量主题</b>Team Context Provider + Requirement Provider · 一个 Host registry · 6 个通用工具 · 插件 / HTTP 双入口 · v1 只读。</div>
+  </section>
+
+  <section class="section" style="margin-top:0;padding-top:0;border-top:0">
+    <div class="eyebrow">BEFORE / AFTER</div>
+    <h2>从中心适配到联邦接入</h2>
+    <div class="compare">
+      <div class="compare-head"><b>调用面不变，内容归属不变</b><span class="badge">delta only</span></div>
+      <div class="compare-body">
+        <div class="compare-col"><div class="label">Before · 硬编码 + 中心适配</div><div class="cmd"><span class="dim"># 需求源</span>
+source.system === 'edevops'
+dataops_shared_read_us
+
+<span class="dim"># 知识上下文</span>
+只在文档里；每个团队各自一份
+没有通用入口
+
+<span class="dim"># 新团队</span>
+中心写 adapter → 加工具 → 改提示</div></div>
+        <div class="compare-col"><div class="label">After · 团队实现 Provider</div><div class="cmd"><span class="new">manifest + context.search/get</span>
+<span class="new">+ requirements.list/get</span>
+
+<span class="new">dataopsTeamProviders.register(provider)</span>
+或 <span class="new">httpProviders: [{ baseUrl }]</span>
+
+<span class="dim">Agent 工具仍是同一套 6 个</span>
+<span class="dim">同名口径并列，不合并、不裁决</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">CHANGE LEDGER</div>
+    <h2>新增 / 保留 / 迁出 / 替换 / 删除</h2>
+    <div class="flow">
+      <div class="flow-row"><div class="flow-label">新增</div><div class="chips"><span class="chip g">Team Provider v1 协议</span><span class="chip g">dataopsTeamProviders 注册 service</span><span class="chip g">6 个固定工具</span><span class="chip g">dataops-team-context 技能</span><span class="chip g">HTTP Provider adapter</span><span class="chip g">样例 Provider（retail / growth）</span><span class="chip g">协议校验 + digest + 失败隔离</span></div></div>
+      <div class="flow-row"><div class="flow-label">保留</div><div class="chips"><span class="chip">DataOps 工作项 / stage / gate / 交付物 / 证据</span><span class="chip">catalog / lineage / 语义查询网关</span><span class="chip">dataops_shared_read_us 兼容入口</span><span class="chip">现有 eDevOps 流程</span><span class="chip">所有 dataops_shared_* 工具</span></div></div>
+      <div class="flow-row"><div class="flow-label">迁出</div><div class="chips"><span class="chip">eDevOps 读取逻辑 → Requirement Provider</span><span class="chip">团队术语 / 指标 / schema 注释 → Context Provider</span><span class="chip">团队鉴权 / 字段映射 / 状态映射 → Provider 内</span></div></div>
+      <div class="flow-row"><div class="flow-label">替换</div><div class="chips"><span class="chip">source.system === 'edevops' 特判 → provider + id 的 sourceRef</span><span class="chip">“每个团队一个 adapter / 一个工具” → 一个 registry + 6 工具</span></div></div>
+      <div class="flow-row"><div class="flow-label">删除</div><div class="chips"><span class="chip">新增的团队专有工具</span><span class="chip">Provider 名/清单进 system prompt</span><span class="chip">跨 Provider 同名自动合并</span><span class="chip">v1 不做：写入 / 评论 / 状态流转</span></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">UNCHANGED</div>
+    <h2>不变的边界</h2>
+    <div class="boundary">
+      <article class="card"><h3><span class="dot g"></span>继续守</h3><ul><li>物理 schema / 血缘归 catalog，不在 context 复制</li><li>查询契约归 semantic gateway，两类对象不合并</li><li>stage / gate 不变，DevOps 状态不覆盖 DataOps stage</li><li>只读优先，v1 无写动作；凭据不进 prompt / 日志</li><li>不把上下文定义当数据事实；数字结论仍需证据</li></ul></article>
+      <article class="card"><h3><span class="dot a"></span>继续不做</h3><ul><li>不建统一知识库 / 本体 / 企业统一语义层</li><li>不要求每个 Provider 的指标字段相同</li><li>不做跨 Provider 全局去重、排序、裁决</li><li>不逐家写 Host adapter / 不每家加工具</li><li>不在本版加 UI 卡片或新 gate</li></ul></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">MIGRATION ORDER</div>
+    <h2>先是可回滚的插件，再替换硬编码</h2>
+    <div class="timeline">
+      <div class="step gate"><div class="n">00</div><b>契约 + 蓝图</b><p>Team Provider v1；ADR 0020 确认；不改运行时。</p></div>
+      <div class="step"><div class="n">01</div><b>Host + SDK</b><p>registry、校验、6 个工具、HTTP adapter、样例 Provider。</p></div>
+      <div class="step"><div class="n">02</div><b>团队试点</b><p>1–2 家同时挂 context + requirement；用样例验证歧义、超时。</p></div>
+      <div class="step"><div class="n">03</div><b>eDevOps Provider</b><p>把现有 US 读取包成 requirement 能力；旧工具继续工作。</p></div>
+      <div class="step"><div class="n">04</div><b>sourceRef 归一</b><p>新记录写 {provider,id,revision}；旧记录映射 edevops。</p></div>
+      <div class="step"><div class="n">05</div><b>去特判</b><p>移除 source.system === 'edevops' 分支，旧工具保留一个 minor。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">COMPATIBILITY</div>
+    <h2>兼容与回滚</h2>
+    <div class="grid2">
+      <article class="card"><h3>兼容期</h3><ul><li>旧记录 <code>edevops</code> 继续能读；新 entry 用 sourceRef <code>{provider,id,revision}</code>。</li><li><code>dataops_shared_read_us</code> 保留，内部转调用 eDevOps Requirement Provider。</li><li>Provider 协议 v1 只读，不改变任何现有工具的输入 schema。</li><li>遇到未知/重复 Provider 不乱猜；拒绝注册并给出明确错误。</li></ul></article>
+      <article class="card"><h3>回滚</h3><ul><li>删除 Provider 插件行 / 移除 <code>httpProviders</code> 配置即可；不触及现有 eDevOps。</li><li>Host 插件可整体卸载：6 个工具和 registry 一起消失。</li><li>无 Provider 时返回空 + <code>NO_PROVIDER</code> gap，不抛未处理异常。</li><li>迁移按团队灰度；无跨团队全局迁移。</li></ul></article>
+    </div>
+    <div class="note">上一版全量蓝图：<a href="team-provider-blueprint.html">team-provider-blueprint.html</a>。设计文档与 ADR 中的边界、迁移、验收与本页一致。</div>
+  </section>
+
+  <div class="footer">DataOps · Team Provider 插件协议 · delta blueprint · 2026-12-19 · <a href="team-provider-blueprint.html">全量蓝图</a> · <a href="../docs/design/team-provider-protocol.md">设计</a> · <a href="../docs/decisions/0020-team-provider-protocol.md">ADR 0020</a></div>
+</div>
+<script>document.getElementById('theme').addEventListener('click',function(){var d=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=d?'dark':'light';this.textContent=d?'浅色':'深色'})</script>
+</body>
+</html>

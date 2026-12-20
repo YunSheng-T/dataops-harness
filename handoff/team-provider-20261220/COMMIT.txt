@@ -1,0 +1,13 @@
+commit 8e8312c94db291c09fc52aad90b55475d9bd41d9
+parent fa50d129dae49102c64919caed3d2c75ff19410c
+branch work/experimental-2026-11-01
+
+commit 8e8312c94db291c09fc52aad90b55475d9bd41d9
+Author:     25Lucifer <zoew1942spe@live.com>
+AuthorDate: Sun Dec 20 09:14:39 2026 +0800
+Commit:     25Lucifer <zoew1942spe@live.com>
+CommitDate: Sun Dec 20 09:14:39 2026 +0800
+
+    feat(team-provider): add federated context and requirement provider protocol
+    
+    Add the Team Provider v1 Host plugin (registry, six generic tools, HTTP adapter), retail/growth sample providers, protocol tests and self-verification. Add design/ADR/blueprints plus intranet wiring guide, and signpost the workflow/design/requirement skills.

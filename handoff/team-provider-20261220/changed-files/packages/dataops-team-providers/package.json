@@ -1,0 +1,41 @@
+{
+  "name": "@dataops/dsh-dataops-team-providers",
+  "version": "0.1.0",
+  "description": "Team Provider v1 Host plugin: federated team context and requirement-source provider registry, HTTP adapter, and six generic tools",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YunSheng-T/dataops-harness.git",
+    "directory": "packages/dataops-team-providers"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./protocol": "./src/protocol.js",
+    "./service": "./src/service.js",
+    "./http": "./src/http.js",
+    "./tools": "./src/tools.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "scripts",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0",
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.5"
+  },
+  "scripts": {
+    "check": "node --check src/protocol.js && node --check src/service.js && node --check src/http.js && node --check src/tools.js && node --check src/index.js && node scripts/smoke-apply.mjs && node scripts/cordis-composition-smoke.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}
